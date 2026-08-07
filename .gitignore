@@ -1,0 +1,6 @@
+# Local agent tool settings (machine-specific permission grants)
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
