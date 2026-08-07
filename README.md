@@ -6,11 +6,7 @@ The design target is a human lead investigator running a multi-week research pro
 
 This is a port of a Codex package built from the same material. What carried over unchanged is the science: the epistemic constitution, the skills, the state layer. What changed is everything about *enforcement* — Claude Code can make rules mechanical that Codex could only state.
 
-## Design rationale
-
-An earlier version of this material was a single monolithic instruction file, retained at `docs/legacy-monolith.md` for provenance. That file had to be loaded in full on every turn, spending context on venue-review procedure during a debugging session and on compute budgeting during a literature search.
-
-This version splits the same content along the axis of when it is needed:
+## Design
 
 | Layer | Loaded | Contains |
 |---|---|---|
@@ -20,8 +16,6 @@ This version splits the same content along the axis of when it is needed:
 | `.claude/commands/` | On explicit invocation | Mode entry points and session protocol |
 | `.claude/agents/` | On delegation | Roles that must judge without this session's context |
 | `.claude/hooks/` | On the matching event | Mechanical enforcement of the append-only and checkpoint rules |
-
-The root file stays universal and under 16 KiB. Everything else loads only when something selects it.
 
 ## How Claude Code loads the package
 
